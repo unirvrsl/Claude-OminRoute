@@ -1,0 +1,44 @@
+{
+  "communities": {
+    "0": [
+      "welcome_create_a_link",
+      "welcome_importer",
+      "welcome_note",
+      "welcome_vault"
+    ],
+    "1": [
+      "obsidian_app"
+    ]
+  },
+  "cohesion": {
+    "0": 0.5,
+    "1": 1.0
+  },
+  "gods": [
+    {
+      "id": "welcome_note",
+      "label": "Note",
+      "degree": 3
+    },
+    {
+      "id": "welcome_vault",
+      "label": "Vault",
+      "degree": 1
+    },
+    {
+      "id": "welcome_create_a_link",
+      "label": "create a link",
+      "degree": 1
+    },
+    {
+      "id": "welcome_importer",
+      "label": "The Importer",
+      "degree": 1
+    }
+  ],
+  "surprises": [],
+  "tokens": {
+    "input": 887,
+    "output": 407
+  }
+}

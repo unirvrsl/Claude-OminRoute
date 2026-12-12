@@ -1,0 +1,37 @@
+{
+  ".claude/settings.local.json": {
+    "mtime": 1787936959.0188408,
+    "ast_hash": "2f2a14412da880834da416636e02d36d",
+    "semantic_hash": "2f2a14412da880834da416636e02d36d"
+  },
+  ".obsidian/app.json": {
+    "mtime": 1788561066.6031787,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  ".obsidian/appearance.json": {
+    "mtime": 1788561066.6044307,
+    "ast_hash": "99914b932bd37a50b983c5e7c90ae93b",
+    "semantic_hash": "99914b932bd37a50b983c5e7c90ae93b"
+  },
+  ".obsidian/core-plugins.json": {
+    "mtime": 1788561066.2187288,
+    "ast_hash": "7c877bea49eaeabb100563bd157b9051",
+    "semantic_hash": "7c877bea49eaeabb100563bd157b9051"
+  },
+  ".obsidian/graph.json": {
+    "mtime": 1788561068.013999,
+    "ast_hash": "41ffa915f9d880d061cd7db53a247fe1",
+    "semantic_hash": "41ffa915f9d880d061cd7db53a247fe1"
+  },
+  ".obsidian/workspace.json": {
+    "mtime": 1788561066.7769558,
+    "ast_hash": "47e5d72548eba0cf2b204b5e149f394a",
+    "semantic_hash": "47e5d72548eba0cf2b204b5e149f394a"
+  },
+  "Welcome.md": {
+    "mtime": 1787934864.5319571,
+    "ast_hash": "5dce4937496ad2d20178a7578f1a1368",
+    "semantic_hash": "5dce4937496ad2d20178a7578f1a1368"
+  }
+}

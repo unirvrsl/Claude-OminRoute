@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="claude:viewport-fit-sides" content="cover">
+    <title>OmniRoute Cross-Platform Setup Guide</title>
+    <meta name="claude:search" content="Comprehensive push and pull guide for syncing Claude Code projects using OmniRoute across Mac and Windows PC environments.">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --border: #334155;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --code-bg: #090d16;
+            --success: #34d399;
+            --warning: #fbbf24;
+        }
+        @media (prefers-color-scheme: light) {
+            :root:not([data-theme="dark"]) {
+                --bg: #f8fafc;
+                --surface: #ffffff;
+                --surface-hover: #f1f5f9;
+                --border: #e2e8f0;
+                --text: #0f172a;
+                --text-muted: #64748b;
+                --accent: #0284c7;
+                --accent-gradient: linear-gradient(135deg, #0284c7 0%, #4f46e5 100%);
+                --code-bg: #0f172a;
+                --success: #059669;
+                --warning: #d97706;
+                color-scheme: light;
+            }
+        }
+        :root[data-theme="dark"] {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #334155;
+            --border: #334155;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            --code-bg: #090d16;
+            --success: #34d399;
+            --warning: #fbbf24;
+            color-scheme: dark;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            padding-left: max(16px, env(safe-area-inset-left, 0px));
+            padding-right: max(16px, env(safe-area-inset-right, 0px));
+            padding-block: 2rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 0.5rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-wrap: balance;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        @media(max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        ol, ul {
+            padding-left: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        li strong {
+            color: var(--text);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin-block: 1rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(128,128,128,0.15);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+        }
+
+        pre code {
+            background: transparent;
+            padding: 0;
+        }
+
+        .note {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-block: 1.25rem;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+
+        .note strong {
+            color: var(--warning);
+        }
+
+        .footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge">Cross-Platform Workflow</div>
+            <h1>OmniRoute Push & Pull Guide</h1>
+            <p class="subtitle">Seamless setup for Mac (Creator) and Windows PC (Coworker) using global OmniRoute proxy and Claude Code CLI.</p>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <h3>🍎 Your Environment (Mac)</h3>
+                <p>OmniRoute is installed globally via Homebrew/npm at <code>/opt/homebrew/bin/omniroute</code> and runs locally on port <code>20129</code>.</p>
+                <p>Environment variables configured: <code>ANTHROPIC_BASE_URL=http://localhost:20129</code>.</p>
+            </div>
+            <div class="card">
+                <h3>🪟 Coworker Environment (PC)</h3>
+                <p>Windows PC requires OmniRoute installed globally via npm so that Claude Code CLI can route requests across any project in VS Code.</p>
+                <p>Environment variables need to be set in Windows System Environment variables or user profile.</p>
+            </div>
+        </div>
+
+        <section>
+            <h2>Step 1: Preparing & Pushing from Mac</h2>
+            <p>Ensure sensitive files and local settings are ignored so secrets or local session files are never committed:</p>
+            <pre><code># Initialize git if not already done
+git init
+
+# Create .gitignore matching workspace rules
+cat << 'EOF' > .gitignore
+service_account.json
+*.csv
+.DS_Store
+.claude/settings.local.json
+EOF
+
+git add .
+git commit -m "Initial project structure with OmniRoute config
+Co-Authored-By: Claude Code <noreply@anthropic.com>"
+git branch -M main
+git remote add origin &lt;your-repository-url&gt;
+git push -u origin main</code></pre>
+        </section>
+
+        <section>
+            <h2>Step 2: Coworker Setup on Windows (PC)</h2>
+            <p>Give your coworker these exact instructions to run on their Windows machine (via PowerShell or Command Prompt):</p>
+
+            <ol>
+                <li><strong>Install Node.js</strong> (if not already installed) from <a href="https://nodejs.org/" target="_blank" style="color: var(--accent);">nodejs.org</a>.</li>
+                <li><strong>Install OmniRoute globally</strong> using npm:
+                    <pre><code>npm install -g omniroute</code></pre>
+                </li>
+                <li><strong>Configure Windows Environment Variables</strong> (System Properties -> Environment Variables):
+                    <ul>
+                        <li>Add User Variable: <code>ANTHROPIC_BASE_URL</code> = <code>http://localhost:20129</code></li>
+                        <li>Add User Variable: <code>ANTHROPIC_API_KEY</code> = <code>sk-...</code> (Your OmniRoute API key)</li>
+                    </ul>
+                </li>
+                <li><strong>Clone the Repository:</strong>
+                    <pre><code>git clone &lt;your-repository-url&gt;
+cd Claude-OminRoute</code></pre>
+                </li>
+                <li><strong>Open in VS Code:</strong>
+                    <pre><code>code .</code></pre>
+                </li>
+            </ol>
+
+            <div class="note">
+                <strong>Important Nuance:</strong> Because OmniRoute is installed <strong>globally</strong> on their PC just like on your Mac, whenever they open any project (including this one) in VS Code and run Claude Code CLI, requests automatically hit their local OmniRoute proxy on port <code>20129</code> seamlessly!
+            </div>
+        </section>
+
+        <section>
+            <h2>Step 3: Starting OmniRoute Proxy on Windows</h2>
+            <p>On their PC, OmniRoute needs to be active in the background or started via CLI:</p>
+            <pre><code>omniroute start</code></pre>
+            <p>Or if managed via background daemon/service, verify it is listening on port <code>20129</code>:</p>
+            <pre><code>netstat -an | findstr 20129</code></pre>
+        </section>
+
+        <div class="footer">
+            Generated for Claude Code &bull; Powered by OmniRoute (Diego Souza)
+        </div>
+    </div>
+</body>
+</html>

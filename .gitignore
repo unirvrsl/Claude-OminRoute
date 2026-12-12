@@ -1,0 +1,11 @@
+# Secrets and credentials
+service_account.json
+
+# Data exports
+*.csv
+
+# macOS
+.DS_Store
+
+# Local Claude settings
+.claude/settings.local.json
